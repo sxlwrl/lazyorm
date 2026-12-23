@@ -74,6 +74,7 @@ class RealSQLAlchemyTests(unittest.TestCase):
         self.assertEqual(Author.objects.using(db).filter(books__price__gt=50).count(), 6)
 
 
+# @unittest.skipUnless(HAVE_SA, "використовується справжній SQLAlchemy")
 @unittest.skipIf(HAVE_SA, "використовується справжній SQLAlchemy")
 class FakeSQLAlchemyTests(unittest.TestCase):
     def setUp(self):
